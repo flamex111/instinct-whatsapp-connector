@@ -1,0 +1,30 @@
+# Instinct x WhatsApp Agents — 1-click setup Worker (prototype, not deployed)
+name = "instinct-whatsapp-connect"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Serve setup/index.html as static assets; /connect falls back to it.
+[assets]
+directory = "../setup"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "SETUP_TOKENS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[kv_namespaces]]
+binding = "CONNECTIONS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Poll WhatsApp every minute per connected user.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+WHATSAPP_AGENT_BASE_URL = "https://api.whatsapp.com/agent/v1"
+# INSTINCT_API_URL = ""   # stub: set when Instinct exposes an endpoint
+
+# Secrets (wrangler secret put ...), never commit values:
+#   MASTER_KEY_B64  — 32 random bytes, base64 (AES-GCM key for stored keys)
+#   ADMIN_SECRET    — guards POST /api/links and /api/disconnect
+#   INSTINCT_API_KEY — when the Instinct endpoint exists

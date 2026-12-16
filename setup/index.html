@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Instinct to WhatsApp</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(900px 600px at 80% -10%,rgba(37,211,102,.22),transparent 60%),
+               radial-gradient(700px 500px at -10% 110%,rgba(18,140,126,.25),transparent 60%),#07120d;
+    color:#f2f7f4;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  .card{width:100%;max-width:560px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+    border-radius:28px;padding:36px 32px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .logos{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .bubble{width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;
+    font-size:26px;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+  .plus{color:#8fb8a2;font-size:22px;font-weight:600}
+  .inst{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#1c2b24,#0d1712);
+    border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:700;color:#25d366}
+  h1{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.03em;margin-bottom:10px}
+  .sub{color:#b9cdc2;font-size:16px;line-height:1.5;margin-bottom:28px}
+  .step{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:rgba(37,211,102,.16);color:#25d366;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:1px}
+  .step h2{font-size:16px;font-weight:650;margin-bottom:3px}
+  .step p{color:#a9bfb3;font-size:14.5px;line-height:1.5}
+  code{background:rgba(255,255,255,.09);padding:1px 7px;border-radius:6px;font-size:13.5px;color:#e8f5ee}
+  label{display:block;font-size:13px;font-weight:650;color:#cfe3d7;margin:22px 0 8px;letter-spacing:.02em}
+  input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(0,0,0,.35);color:#fff;font-size:15px;outline:none;font-family:inherit}
+  input:focus{border-color:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+  button{width:100%;margin-top:14px;padding:16px;border:0;border-radius:999px;background:#25d366;color:#062b16;
+    font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .15s,opacity .15s}
+  button:hover{transform:translateY(-1px)} button:disabled{opacity:.55;cursor:wait;transform:none}
+  .note{margin-top:18px;color:#8fa89a;font-size:13px;line-height:1.55;text-align:center}
+  .status{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:14.5px;line-height:1.5;display:none}
+  .ok{display:block;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);color:#c9f5da}
+  .err{display:block;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ffd2d2}
+  .warn{display:block;background:rgba(255,196,64,.12);border:1px solid rgba(255,196,64,.4);color:#ffe9b8}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logos"><div class="bubble">💬</div><div class="plus">+</div><div class="inst">I</div></div>
+  <h1>Bring Instinct back<br>to WhatsApp</h1>
+  <p class="sub">Meta moved AI assistants to WhatsApp's official <b>Agents</b> feature.
+     Connect yours in about 2 minutes — no app to install.</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h2>Update WhatsApp</h2>
+    <p>Install the latest WhatsApp so <code>Settings &gt; Agents</code> appears.
+       If you don't see Agents yet, it hasn't reached your account — check again in a few days.</p></div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h2>Add an agent named Instinct</h2>
+    <p>In WhatsApp go to <code>Settings &gt; Agents &gt; Add an agent</code>,
+       name it <b>Instinct</b>, and tap <b>Add</b>.</p></div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h2>Copy the API key &amp; paste it here</h2>
+    <p>WhatsApp shows an API key for your new agent. Copy it and paste it below.
+       This private link works <b>once</b> and deletes itself right after setup.</p></div></div>
+
+  <form id="connect-form" autocomplete="off">
+    <label for="key">WHATSAPP AGENT API KEY</label>
+    <input id="key" type="password" placeholder="Paste your API key" required
+           autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="submit" type="submit">Connect Instinct</button>
+  </form>
+  <div id="status" class="status" role="status"></div>
+
+  <p class="note">Your key is sent over HTTPS, encrypted at rest, and never logged or shown again.
+     Say <b>"disconnect WhatsApp agent"</b> in the chat anytime to turn it off.
+     Agent chats are 1:1 with you only and are not end-to-end encrypted (Meta's design).</p>
+</main>
+<script>
+  const form = document.getElementById('connect-form');
+  const statusBox = document.getElementById('status');
+  const button = document.getElementById('submit');
+  const token = new URLSearchParams(location.search).get('t') || '';
+
+  function show(kind, text){ statusBox.className = 'status ' + kind; statusBox.textContent = text; }
+
+  if (!token) {
+    show('warn', 'This page needs your private one-time link. Ask Instinct for a fresh setup link, then open it here.');
+    button.disabled = true;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const key = document.getElementById('key').value.trim();
+    if (!key) return;
+    button.disabled = true; button.textContent = 'Connecting…';
+    try {
+      const res = await fetch('/api/connect', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({token, key})
+      });
+      const data = await res.json().catch(() => ({}));
+      document.getElementById('key').value = '';
+      if (res.ok && data.ok) {
+        form.style.display = 'none';
+        show('ok', 'Connected ✅ Open WhatsApp, find your new Instinct chat, and say "hi" — you are live. This link has now deleted itself.');
+      } else {
+        show('err', data.error || 'That did not work. Check the key and try again, or ask for a fresh link.');
+        button.disabled = false; button.textContent = 'Connect Instinct';
+      }
+    } catch {
+      show('err', 'Network error. Check your connection and try again.');
+      button.disabled = false; button.textContent = 'Connect Instinct';
+    }
+  });
+</script>
+</body>
+</html>

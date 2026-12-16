@@ -55,6 +55,27 @@ Never paste the key into chats or commit it. Treat it like a password:
 anyone holding it can read and reply in that agent chat. Regenerate it in
 WhatsApp if it leaks.
 
+## 1-click self-setup (Tab-style)
+
+`setup/index.html` + `worker/worker.js` add a hosted, no-install flow —
+the same shape other agents (e.g. Tab) shipped after the Business API
+cutoff:
+
+1. User asks Instinct to connect WhatsApp; Instinct's backend mints a
+   **private one-time link** (`POST /api/links`) and sends it over an
+   existing channel (app / iMessage / Telegram).
+2. User updates WhatsApp, goes to **Settings → Agents → Add an agent**,
+   names it **Instinct**, copies the API key.
+3. User pastes the key into the setup page. The Worker verifies it,
+   stores it **AES-GCM-encrypted**, and the link **deletes itself**.
+4. A cron poller forwards messages to the backend (demo echo today,
+   Instinct stub ready) and posts replies back. Saying
+   **"disconnect WhatsApp agent"** in chat deletes the stored key.
+
+Deploy sketch: `cd worker && wrangler deploy` after creating the two KV
+namespaces and setting `MASTER_KEY_B64` / `ADMIN_SECRET` secrets (see
+`worker/wrangler.toml`). Security design: [SECURITY.md](SECURITY.md).
+
 ## Honest limits (read before promising anything)
 
 - **Limited availability.** WhatsApp's Help Center says third-party agents are
